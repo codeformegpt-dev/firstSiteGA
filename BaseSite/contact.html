@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>צור קשר — אתר דמו</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-XXXXXXX');
+</script>
+<style>
+body{font-family:Arial, Helvetica, sans-serif;direction:rtl;padding:20px;background:#f7f9fc}
+.card{background:#fff;padding:18px;border-radius:8px;max-width:900px;margin:0 auto}
+label{display:block;margin-top:8px}
+input,textarea{width:100%;padding:8px;margin-top:6px;border:1px solid #ddd;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>צור קשר</h1>
+<p>טופס זה מדגים שליחת אירוע בעת שליחת טופס (לא מבצע שליחת דואר — רק שליחה וירטואלית לצורך הדגמה).</p>
+
+
+<form id="contactForm">
+<label>שם
+<input type="text" name="name" required />
+</label>
+<label>מייל
+<input type="email" name="email" required />
+</label>
+<label>הודעה
+<textarea name="message" rows="6" required></textarea>
+</label>
+<p><button type="submit" class="btn btn-primary">שלח</button></p>
+</form>
+
+
+<p><a href="index.html">חזור לדף הראשי</a></p>
+</div>
+
+
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(e){
+e.preventDefault();
+// שליחת אירוע מסוג form_submit ל-GA4
+gtag('event', 'form_submit', {
+'event_category': 'engagement',
+'event_label': 'Contact form',
+'form_name': 'contact_form'
+});
+alert('טופס נשלח (מדומה) — אירוע form_submit נשלח ל-GA4. בדוק ב-Realtime.');
+this.reset();
+});
+</script>
+</body>
+</html>

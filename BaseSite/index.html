@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+</div>
+</header>
+
+
+<main class="container">
+<section class="card">
+<h2>שלום! זה אתר לדוגמה כדי להתחיל לעבוד עם Google Analytics 4</h2>
+<p>בשלב זה נמדוד צפיות בעמוד, לחיצות על כפתורים ואירועים מותאמים (custom events).</p>
+
+
+<p>
+כפתור דוגמה שמפעיל אירוע שנקרא <code>demo_button_click</code> — לחץ עליו ובדוק את דוח ה-Real-time ב-GA4.
+</p>
+
+
+<p>
+<button class="btn btn-primary" id="demoBtn">לחץ למדידת אירוע</button>
+</p>
+
+
+<hr />
+
+
+<h3>דברים שנמדדים כברירת מחדל (automatic)</h3>
+<ul>
+<li>page_view — צפיית עמוד (נשלח אוטומטית דרך gtag('config'))</li>
+<li>first_visit, session_start ועוד — אירועים סטנדרטיים של GA4</li>
+</ul>
+</section>
+
+
+<section style="margin-top:16px" class="card">
+<h3>בדיקות מהירות</h3>
+<ol>
+<li>פתח את GA4 › Realtime ודאג שהנכס שלך פתוח.</li>
+<li>פתח את הדף הזה בדפדפן — ודא שמופיעה צפיית עמוד.</li>
+<li>לחץ על כפתור "לחץ למדידת אירוע" — חפש את האירוע בשם <code>demo_button_click</code> ב-Realtime.</li>
+</ol>
+</section>
+</main>
+
+
+<footer>
+<div class="container">
+<small>אתר דמו — לבחינה בלבד. החלף את מזהה ה-GA4 (G-XXXXXXX) לפני פריסה אמיתית.</small>
+</div>
+</footer>
+
+
+<script>
+// דוגמה לאירוע מותאם אישית שישלח ל-GA4
+document.getElementById('demoBtn').addEventListener('click', function(){
+// שליחת אירוע מותאם
+gtag('event', 'demo_button_click', {
+'event_category': 'engagement',
+'event_label': 'Demo main button',
+'value': 1
+});
+alert('אירוע נשלח: demo_button_click — בדוק ב-Realtime ב-GA4');
+});
+</script>
+</body>
+</html>
