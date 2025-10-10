@@ -1,64 +1,134 @@
-<!DOCTYPE html>
-</div>
-</header>
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" contact="width=device-width,initial-scale=1" />
+  <title>תיק עבודות — שם העסק</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI",Tahoma,sans-serif}
+    body{background:#f4f6fa;color:#111;display:flex;justify-contact:center;min-height:100vh}
+    a{text-decoration:none;color:inherit}
 
+    .container{
+      max-width:900px;
+      background:white;
+      margin:30px auto;
+      border-radius:14px;
+      box-shadow:0 8px 26px rgba(0,0,0,0.08);
+      overflow:hidden;
+    }
+    header{
+      display:flex;justify-contact:space-between;align-items:center;
+      padding:20px 30px;background:linear-gradient(90deg,#06b6d4,#3b82f6);
+      color:white;
+    }
+    header h1{font-size:20px;}
+    nav a{
+      margin-right:12px;
+      font-size:15px;
+      padding:8px 12px;
+      border-radius:8px;
+      transition:background .2s,transform .15s;
+    }
+    nav a:hover{
+      background:rgba(255,255,255,0.15);
+      transform:translateY(-3px);
+    }
 
-<main class="container">
-<section class="card">
-<h2>שלום! זה אתר לדוגמה כדי להתחיל לעבוד עם Google Analytics 4</h2>
-<p>בשלב זה נמדוד צפיות בעמוד, לחיצות על כפתורים ואירועים מותאמים (custom events).</p>
+    main{padding:30px;}
+    .hero h2{font-size:22px;margin-bottom:8px;color:#3b82f6}
+    .hero p{color:#444;margin-bottom:16px;line-height:1.5}
+    .btn{
+      display:inline-block;
+      background:linear-gradient(90deg,#06b6d4,#3b82f6);
+      color:white;
+      padding:10px 18px;
+      border-radius:8px;
+      transition:transform .15s,box-shadow .15s;
+    }
+    .btn:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(59,130,246,0.25)}
 
+    .projects{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:16px;
+      margin-top:20px;
+    }
+    .proj{
+      border:1px solid #e5e7eb;
+      border-radius:10px;
+      padding:16px;
+      text-align:center;
+      transition:transform .15s,box-shadow .15s;
+      cursor:pointer;
+    }
+    .proj:hover{
+      transform:translateY(-5px);
+      box-shadow:0 10px 22px rgba(0,0,0,0.08);
+    }
+    .proj small{color:#6b7280}
 
-<p>
-כפתור דוגמה שמפעיל אירוע שנקרא <code>demo_button_click</code> — לחץ עליו ובדוק את דוח ה-Real-time ב-GA4.
-</p>
-
-
-<p>
-<button class="btn btn-primary" id="demoBtn">לחץ למדידת אירוע</button>
-</p>
-
-
-<hr />
-
-
-<h3>דברים שנמדדים כברירת מחדל (automatic)</h3>
-<ul>
-<li>page_view — צפיית עמוד (נשלח אוטומטית דרך gtag('config'))</li>
-<li>first_visit, session_start ועוד — אירועים סטנדרטיים של GA4</li>
-</ul>
-</section>
-
-
-<section style="margin-top:16px" class="card">
-<h3>בדיקות מהירות</h3>
-<ol>
-<li>פתח את GA4 › Realtime ודאג שהנכס שלך פתוח.</li>
-<li>פתח את הדף הזה בדפדפן — ודא שמופיעה צפיית עמוד.</li>
-<li>לחץ על כפתור "לחץ למדידת אירוע" — חפש את האירוע בשם <code>demo_button_click</code> ב-Realtime.</li>
-</ol>
-</section>
-</main>
-
-
-<footer>
-<div class="container">
-<small>אתר דמו — לבחינה בלבד. החלף את מזהה ה-GA4 (G-XXXXXXX) לפני פריסה אמיתית.</small>
-</div>
-</footer>
-
-
+    footer{
+      text-align:center;
+      padding:16px;
+      background:#f9fafb;
+      font-size:14px;
+      color:#6b7280;
+    }
+  </style>
+</head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CPE41Q11EF"></script>
 <script>
-// דוגמה לאירוע מותאם אישית שישלח ל-GA4
-document.getElementById('demoBtn').addEventListener('click', function(){
-// שליחת אירוע מותאם
-gtag('event', 'demo_button_click', {
-'event_category': 'engagement',
-'event_label': 'Demo main button',
-'value': 1
-});
-alert('אירוע נשלח: demo_button_click — בדוק ב-Realtime ב-GA4');
-});
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-CPE41Q11EF');
 </script>
+<body>
+  <div class="container">
+    <header>
+      <h1>שם העסק / בעל המקצוע</h1>
+      <nav>
+        <a href="index.html">ראשי</a>
+        <a href="contact.html">פרויקטים</a>
+        <a href="about.html">אודות</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h2>ברוך הבא לאתר שלי</h2>
+        <p>אני מציג כאן חלק מעבודותיי, פרויקטים נבחרים, ושירותים שאני מציע.  
+        ניתן לעיין בעמוד <strong>אודות</strong> כדי להכיר אותי יותר, או בעמוד <strong>פרויקטים</strong> כדי לראות דוגמאות ממשיות.</p>
+        <a href="contact.html" class="btn">צפה בפרויקטים</a>
+      </section>
+
+      <section class="projects">
+        <div class="proj" onclick="location.href='contact.html#p1'">
+          <h3>פרויקט א׳</h3>
+          <small>אתר תדמית</small>
+        </div>
+        <div class="proj" onclick="location.href='contact.html#p2'">
+          <h3>פרויקט ב׳</h3>
+          <small>מערכת ניהול</small>
+        </div>
+        <div class="proj" onclick="location.href='contact.html#p3'">
+          <h3>פרויקט ג׳</h3>
+          <small>מיתוג עסקי</small>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="year"></span> כל הזכויות שמורות
+    </footer>
+  </div>
+
+  <script>
+    // עדכון שנה
+    document.getElementById("year").textcontact = new Date().getFullYear();
+  </script>
 </body>
 </html>
